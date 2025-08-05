@@ -1,0 +1,315 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.input-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+}
+
+.team-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#team-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.add-team-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-team-btn:hover {
+    background-color: #0b7dda;
+}
+
+.team-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: white;
+}
+
+.team-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.team-item:last-child {
+    border-bottom: none;
+}
+
+.remove-team {
+    color: #f44336;
+    cursor: pointer;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.bracket {
+    display: flex;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.round {
+    display: flex;
+    flex-direction: column;
+    margin-right: 40px;
+    min-width: 200px;
+}
+
+.round h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.round.completed h3 {
+    color: #4CAF50;
+}
+
+.round.current h3 {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.match {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.team {
+    padding: 8px 12px;
+    margin: 4px 0;
+    background-color: #e9e9e9;
+    border-radius: 4px;
+    position: relative;
+    min-width: 150px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.team:hover {
+    background-color: #ddd;
+}
+
+.team.selected {
+    background-color: #a5d6a7;
+    font-weight: bold;
+}
+
+.team.empty {
+    color: #999;
+    background-color: #f0f0f0;
+    cursor: default;
+}
+
+.team.empty:hover {
+    background-color: #f0f0f0;
+}
+
+.connector {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background-color: #aaa;
+}
+
+.connector::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -14px;
+    width: 2px;
+    height: 30px;
+    background-color: #aaa;
+}
+
+.match:nth-child(even) .connector::after {
+    top: -14px;
+}
+
+.match:nth-child(odd) .connector::after {
+    top: 16px;
+}
+
+#bracket-container {
+    margin-top: 20px;
+}
+
+.round-controls {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.confirm-btn {
+    background-color: #2196F3;
+}
+
+.confirm-btn:hover {
+    background-color: #0b7dda;
+}
+
+.reset-btn {
+    background-color: #f44336;
+}
+
+.reset-btn:hover {
+    background-color: #d32f2f;
+}
+
+.status-message {
+    text-align: center;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #e1f5fe;
+    color: #01579b;
+}
+
+.champion-container {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.champion-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2E7D32;
+    margin-bottom: 10px;
+}
+
+.champion-name {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1B5E20;
+    padding: 20px;
+    background-color: #C8E6C9;
+    border-radius: 8px;
+    display: inline-block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trophy {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.options {
+    margin: 15px 0;
+}
+
+.options label {
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    opacity: 1;
+    animation: confetti-fall 3s ease-in forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.confetti:nth-child(5n) {
+    background-color: #f00;
+}
+.confetti:nth-child(5n+1) {
+    background-color: #0f0;
+}
+.confetti:nth-child(5n+2) {
+    background-color: #00f;
+}
+.confetti:nth-child(5n+3) {
+    background-color: #ff0;
+}
+.confetti:nth-child(5n+4) {
+    background-color: #f0f;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaveamento de Torneio de Futebol</title>
+    <script src="assets/script/script2.js" defer></script>
+    <link rel="stylesheet" href="assets/style/style2.css"> 
+
+    
+</head>
+<body onload="initializeTournament()">
+    <div class="container">
+        <h1>Chaveamento de Torneio de Futebol</h1>
+        
+        <div class="input-section">
+            <h2>Adicionar Times</h2>
+            
+            <div class="team-input-container">
+                <input type="text" id="team-input" placeholder="Nome do time" onkeypress="handleKeyPress(event)">
+                <button class="add-team-btn" onclick="addTeam()">Adicionar Time</button>
+            </div>
+            
+            <div class="team-list" id="team-list"></div>
+            
+            <div class="options">
+                <input type="checkbox" id="randomize-checkbox">
+                <label for="randomize-checkbox">Aleatorizar ordem dos times</label>
+            </div>
+            
+            <button onclick="createNewTournament()">Gerar Chaveamento</button>
+        </div>
+        
+        <div id="status-message" class="status-message">
+            Adicione pelo menos 2 times para começar
+        </div>
+        
+        <div id="champion-display" class="champion-container" style="display: none;">
+            <div class="trophy">🏆</div>
+            <div class="champion-title">CAMPEÃO:</div>
+            <div class="champion-name" id="champion-name"></div>
+        </div>
+        
+        <div id="bracket-container"></div>
+        
+        <div id="round-controls" class="round-controls" style="display: none;">
+            <button id="confirm-btn" class="confirm-btn" onclick="confirmWinners()" disabled>Confirmar Vencedores</button>
+            <button class="reset-btn" onclick="resetTournament()">Reiniciar Torneio</button>
+        </div>
+    </div>
+
+    <div id="confetti-container" class="confetti-container"></div>
+
+
+
+
+</body>
+</html>
